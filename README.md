@@ -20,15 +20,19 @@ rather than silently dropping frames or resizing.
 
 ## Quick start
 
-```bash
-# Install via marketplace (replace <marketplace> with the source you use):
-claude plugin install compress-gif@<marketplace>
+Inside a running Claude Code session, type these three slash commands:
 
-# Or for local development:
-claude --plugin-dir /path/to/compress-gif
+```
+/plugin marketplace add ankshvayt/compress-gif
+/plugin install compress-gif@ankshvayt-plugins
+/reload-plugins
 ```
 
-Inside a Claude Code session:
+The first command registers this GitHub repo as a marketplace. The second
+installs the plugin from it. The third makes the new skill available
+without needing to restart Claude Code.
+
+Then use the skill:
 
 ```
 /compress-gif:compress ~/demo.gif           # default 200 KB target
@@ -36,7 +40,8 @@ Inside a Claude Code session:
 ```
 
 The first time you run it, the plugin checks your environment and walks
-you through installing anything that's missing.
+you through installing any missing dependencies (`gifsicle`, optionally
+`gifski` and `ffmpeg`) with your consent — no surprise `brew install`s.
 
 ---
 
@@ -131,6 +136,45 @@ the exact install command. It **never** runs `brew install` or
 
 If you decline an *optional* install, gifsicle still runs and you get
 one output instead of two.
+
+---
+
+## Installation
+
+### From this GitHub repo (recommended)
+
+In Claude Code, run the three slash commands shown in [Quick start](#quick-start):
+
+```
+/plugin marketplace add ankshvayt/compress-gif
+/plugin install compress-gif@ankshvayt-plugins
+/reload-plugins
+```
+
+To update later (after a new release is pushed here):
+
+```
+/plugin marketplace update ankshvayt-plugins
+/reload-plugins
+```
+
+To uninstall:
+
+```
+/plugin uninstall compress-gif@ankshvayt-plugins
+```
+
+### For local development
+
+Clone and load the repo directly with `--plugin-dir`. Useful if you want
+to hack on the plugin source itself — changes take effect after
+`/reload-plugins`. This loads the plugin for the current session only.
+
+```bash
+git clone https://github.com/ankshvayt/compress-gif.git
+cd compress-gif
+claude --plugin-dir .
+```
 
 ---
 
